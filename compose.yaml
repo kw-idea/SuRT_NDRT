@@ -1,0 +1,14 @@
+# 공통 설정. 포트/네트워크는 모드별 파일에서 추가 (deploy.sh가 .env의 DEPLOY_MODE로 선택)
+#   local: compose.local.yaml — 호스트 포트 공개 (실험실 PC, LAN 접속)
+#   npm:   compose.npm.yaml   — Nginx Proxy Manager 네트워크에 연결 (포트 공개 없음)
+services:
+  surt:
+    build: .
+    image: surt-tablet:latest
+    container_name: surt
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3

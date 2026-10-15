@@ -1,0 +1,10 @@
+# NPM 컨테이너와 같은 Docker 네트워크에 붙임 → NPM에서 Forward Hostname "surt", Port 80
+services:
+  surt:
+    networks:
+      - npm
+
+networks:
+  npm:
+    name: ${NPM_NETWORK:?NPM_NETWORK를 .env에 지정하세요}
+    external: true

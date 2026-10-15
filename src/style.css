@@ -1,0 +1,92 @@
+:root {
+  --bg: #111;
+  --panel: #1c1c1c;
+  --line: #333;
+  --text: #e6e6e6;
+  --muted: #9a9a9a;
+  --accent: #4f8cff;
+  --warn: #ffb020;
+  --error: #ff5c5c;
+  --ok: #3ccf7a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, 'Noto Sans KR', sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app { min-height: 100%; }
+
+.page { max-width: 1100px; margin: 0 auto; padding: 24px; }
+.page h1 { font-size: 22px; margin: 0 0 16px; }
+.page h2 { font-size: 16px; margin: 0 0 12px; color: var(--muted); font-weight: 600; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+
+label { display: block; margin-bottom: 12px; color: var(--muted); font-size: 14px; }
+label > input, label > select { display: block; width: 100%; margin-top: 4px; }
+label.check { display: flex; align-items: center; gap: 8px; color: var(--text); }
+
+input, select, button {
+  font: inherit;
+  color: var(--text);
+  background: #262626;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+input[type='checkbox'] { width: 22px; height: 22px; }
+.row { display: flex; gap: 8px; align-items: flex-end; }
+.row > label { flex: 1; }
+
+button { cursor: pointer; min-height: 44px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+
+dl.kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0; font-variant-numeric: tabular-nums; }
+dl.kv dt { color: var(--muted); }
+dl.kv dd { margin: 0; }
+
+.msg { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 14px; }
+.msg.warn { background: #3a2c08; color: var(--warn); }
+.msg.error { background: #3a1212; color: var(--error); }
+.msg.ok { background: #0f2e1d; color: var(--ok); }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+
+/* ---------- 실행 화면 ---------- */
+.run { position: fixed; inset: 0; background: #000; overflow: hidden; touch-action: none; }
+.run canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+
+.ready {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 24px; background: #000; color: #c0c0c0;
+  text-align: center; padding: 24px;
+}
+.ready p { font-size: 22px; margin: 0; }
+.ready button { font-size: 22px; padding: 16px 48px; background: #2a2a2a; border-color: #444; color: #ddd; }
+
+.stop {
+  position: absolute; top: 0; right: 0; background: #0d0d0d; border-bottom-left-radius: 6px;
+  overflow: hidden; touch-action: none;
+}
+.stop::after {
+  content: ''; position: absolute; left: 0; bottom: 0; height: 100%; width: 0; background: #3a3a3a;
+}
+.stop.holding::after { width: 100%; transition: width var(--hold-ms) linear; }

@@ -1,0 +1,4 @@
+services:
+  surt:
+    ports:
+      - "${SURT_PORT:-8080}:80"
